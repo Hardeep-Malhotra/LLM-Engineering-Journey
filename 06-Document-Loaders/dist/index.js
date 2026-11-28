@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const jsonLoader_1 = require("./loaders/jsonLoader");
+const webLoader_js_1 = require("./loaders/webLoader.js");
 async function main() {
     // // Create TextLoader instance
     // const loader = new TextLoader("data/sample.txt");
@@ -23,9 +23,14 @@ async function main() {
     // console.log("Loaded CSV Documents:");
     // console.log("Total Documents : ", documents.length);
     // console.log(JSON.stringify(documents, null, 2));
-    const loader = new jsonLoader_1.JSONLoader("data/employees.json");
+    //  const loader = new JSONLoader("data/employees.json");
+    // const documents = await loader.load();
+    // console.log("Loaded JSON Documents:");
+    // console.log("Total Documents:", documents.length);
+    // console.log(JSON.stringify(documents, null, 2));
+    const loader = new webLoader_js_1.WebLoader("https://example.com");
     const documents = await loader.load();
-    console.log("Loaded JSON Documents:");
+    console.log("Loaded Web Documents:");
     console.log("Total Documents:", documents.length);
     console.log(JSON.stringify(documents, null, 2));
 }
