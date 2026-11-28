@@ -1,7 +1,8 @@
 import { TextLoader } from "./loaders/textLoader";
 import { PDFLoader } from "./loaders/pdfLoader";
 import { DirectoryLoader } from "./loaders/directoryLoader";
-
+import { CSVLoader } from "./loaders/csvLoader";
+import { domainToUnicode } from "node:url";
 async function main() {
   // // Create TextLoader instance
   // const loader = new TextLoader("data/sample.txt");
@@ -22,14 +23,21 @@ async function main() {
 
   // console.log(JSON.stringify(document, null, 2));
 
-  const loader = new DirectoryLoader("data");
+  // const loader = new DirectoryLoader("data");
 
+  // const documents = await loader.load();
+
+  // console.log("Loaded Directory Documents:");
+
+  // console.log("Total Documents:", documents.length);
+
+  // console.log(JSON.stringify(documents, null, 2));
+
+  const loader = new CSVLoader("data/employees.csv");
   const documents = await loader.load();
 
-  console.log("Loaded Directory Documents:");
-
-  console.log("Total Documents:", documents.length);
-
+  console.log("Loaded CSV Documents:");
+  console.log("Total Documents : ", documents.length);
   console.log(JSON.stringify(documents, null, 2));
 }
 
