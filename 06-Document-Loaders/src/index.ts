@@ -3,6 +3,7 @@ import { PDFLoader } from "./loaders/pdfLoader";
 import { DirectoryLoader } from "./loaders/directoryLoader";
 import { CSVLoader } from "./loaders/csvLoader";
 import { domainToUnicode } from "node:url";
+import { JSONLoader } from "./loaders/jsonLoader";
 async function main() {
   // // Create TextLoader instance
   // const loader = new TextLoader("data/sample.txt");
@@ -33,11 +34,21 @@ async function main() {
 
   // console.log(JSON.stringify(documents, null, 2));
 
-  const loader = new CSVLoader("data/employees.csv");
+  // const loader = new CSVLoader("data/employees.csv");
+  // const documents = await loader.load();
+
+  // console.log("Loaded CSV Documents:");
+  // console.log("Total Documents : ", documents.length);
+  // console.log(JSON.stringify(documents, null, 2));
+
+
+   const loader = new JSONLoader("data/employees.json");
+
   const documents = await loader.load();
 
-  console.log("Loaded CSV Documents:");
-  console.log("Total Documents : ", documents.length);
+  console.log("Loaded JSON Documents:");
+  console.log("Total Documents:", documents.length);
+
   console.log(JSON.stringify(documents, null, 2));
 }
 
