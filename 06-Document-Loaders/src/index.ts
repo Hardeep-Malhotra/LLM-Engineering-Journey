@@ -1,5 +1,6 @@
 import { TextLoader } from "./loaders/textLoader";
 import { PDFLoader } from "./loaders/pdfLoader";
+import { DirectoryLoader } from "./loaders/directoryLoader";
 
 async function main() {
   // // Create TextLoader instance
@@ -13,13 +14,23 @@ async function main() {
 
   // console.log(JSON.stringify(documents, null, 2));
 
-  const loader = new PDFLoader("data/company-policy.pdf");
+  // const loader = new PDFLoader("data/company-policy.pdf");
 
-  const document = await loader.load();
+  // const document = await loader.load();
 
-  console.log("Loaded PDF Document:");
+  // console.log("Loaded PDF Document:");
 
-  console.log(JSON.stringify(document, null, 2));
+  // console.log(JSON.stringify(document, null, 2));
+
+  const loader = new DirectoryLoader("data");
+
+  const documents = await loader.load();
+
+  console.log("Loaded Directory Documents:");
+
+  console.log("Total Documents:", documents.length);
+
+  console.log(JSON.stringify(documents, null, 2));
 }
 
 // Execute main function
