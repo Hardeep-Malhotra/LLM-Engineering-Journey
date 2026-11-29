@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const docxLoader_1 = require("./loaders/docxLoader");
+const customLoader_1 = require("./loaders/customLoader");
 async function main() {
     // // Create TextLoader instance
     // const loader = new TextLoader("data/sample.txt");
@@ -37,9 +37,14 @@ async function main() {
     //   console.log("Loaded Web Documents:");
     //   console.log("Total Documents:", documents.length);
     //   console.log(JSON.stringify(documents, null, 2));
-    const loader = new docxLoader_1.DOCXLoader("data/company-policy.docx");
+    // const loader = new DOCXLoader("data/company-policy.docx");
+    //   const documents = await loader.load();
+    //   console.log("Loaded DOCX Documents:");
+    //   console.log("Total Documents:", documents.length);
+    //   console.log(JSON.stringify(documents, null, 2));
+    const loader = new customLoader_1.CustomLoader("https://jsonplaceholder.typicode.com/users");
     const documents = await loader.load();
-    console.log("Loaded DOCX Documents:");
+    console.log("Custom Loader Results:");
     console.log("Total Documents:", documents.length);
     console.log(JSON.stringify(documents, null, 2));
 }

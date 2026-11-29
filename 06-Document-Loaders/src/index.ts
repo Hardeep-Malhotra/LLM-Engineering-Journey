@@ -7,6 +7,9 @@ import { JSONLoader } from "./loaders/jsonLoader";
 
 import { WebLoader } from "./loaders/webLoader.js";
 import { DOCXLoader } from "./loaders/docxLoader";
+
+
+import { CustomLoader } from "./loaders/customLoader";
 async function main() {
   // // Create TextLoader instance
   // const loader = new TextLoader("data/sample.txt");
@@ -67,11 +70,22 @@ async function main() {
 //   console.log("Total Documents:", documents.length);
 
 //   console.log(JSON.stringify(documents, null, 2));
-const loader = new DOCXLoader("data/company-policy.docx");
+// const loader = new DOCXLoader("data/company-policy.docx");
+
+//   const documents = await loader.load();
+
+//   console.log("Loaded DOCX Documents:");
+//   console.log("Total Documents:", documents.length);
+
+//   console.log(JSON.stringify(documents, null, 2));
+
+const loader = new CustomLoader(
+    "https://jsonplaceholder.typicode.com/users"
+  );
 
   const documents = await loader.load();
 
-  console.log("Loaded DOCX Documents:");
+  console.log("Custom Loader Results:");
   console.log("Total Documents:", documents.length);
 
   console.log(JSON.stringify(documents, null, 2));
