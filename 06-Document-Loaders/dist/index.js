@@ -28,7 +28,11 @@ async function main() {
     // console.log("Loaded JSON Documents:");
     // console.log("Total Documents:", documents.length);
     // console.log(JSON.stringify(documents, null, 2));
-    const loader = new webLoader_js_1.WebLoader("https://example.com");
+    const urls = [
+        "https://example.com",
+        "https://www.iana.org/domains/reserved"
+    ];
+    const loader = new webLoader_js_1.WebLoader(urls);
     const documents = await loader.load();
     console.log("Loaded Web Documents:");
     console.log("Total Documents:", documents.length);

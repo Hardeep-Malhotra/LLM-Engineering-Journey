@@ -36,41 +36,49 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebLoader = void 0;
 const cheerio = __importStar(require("cheerio"));
 class WebLoader {
-    url;
-    constructor(url) {
-        this.url = url;
+    urls;
+    constructor(urls) {
+        this.urls = urls;
     }
     async load() {
         try {
-            // Step 1: Fetch webpage
-            const response = await fetch(this.url);
-            if (!response.ok) {
-                throw new Error(`HTTP Error: ${response.status}`);
-            }
-            // Step 2: Get HTML content
-            const html = await response.text();
-            // Step 3: Parse HTML
-            const $ = cheerio.load(html);
-            // Step 4: Remove unnecessary elements
-            $("script, style, nav, footer, header").remove();
-            // Step 5: Extract useful text
-            const pageContent = $("body").text()
-                .replace(/\s+/g, " ")
-                .trim();
-            // Step 6: Create Document
-            const document = {
-                pageContent,
-                metadata: {
-                    source: this.url,
-                    fileType: "web"
+            // Step 1: Store all documents
+            const documents = [];
+            // Step 2: Process each URL
+            for (const url of this.urls) {
+                // Fetch webpage
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP Error ${response.status}: ${url}`);
                 }
-            };
-            // Step 7: Return Document
-            return [document];
+                // Get HTML
+                const html = await response.text();
+                // Parse HTML
+                const $ = cheerio.load(html);
+                // Remove unnecessary elements
+                $("script, style, nav, footer, header").remove();
+                // Extract clean text
+                const pageContent = $("body")
+                    .text()
+                    .replace(/\s+/g, " ")
+                    .trim();
+                // Create Document
+                const document = {
+                    pageContent,
+                    metadata: {
+                        source: url,
+                        fileType: "web"
+                    }
+                };
+                // Store Document
+                documents.push(document);
+            }
+            // Step 3: Return all documents
+            return documents;
         }
         catch (error) {
             if (error instanceof Error) {
-                throw new Error(`Failed to load webpage: ${error.message}`);
+                throw new Error(`Failed to load webpages: ${error.message}`);
             }
             throw error;
         }

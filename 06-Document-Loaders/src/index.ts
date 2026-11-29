@@ -54,8 +54,12 @@ async function main() {
 
   // console.log(JSON.stringify(documents, null, 2));
 
+const urls = [
+    "https://example.com",
+    "https://www.iana.org/domains/reserved"
+  ];
 
-  const loader = new WebLoader("https://example.com");
+  const loader = new WebLoader(urls);
 
   const documents = await loader.load();
 
