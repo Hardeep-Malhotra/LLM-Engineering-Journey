@@ -6,7 +6,7 @@ import { domainToUnicode } from "node:url";
 import { JSONLoader } from "./loaders/jsonLoader";
 
 import { WebLoader } from "./loaders/webLoader.js";
-
+import { DOCXLoader } from "./loaders/docxLoader";
 async function main() {
   // // Create TextLoader instance
   // const loader = new TextLoader("data/sample.txt");
@@ -54,16 +54,24 @@ async function main() {
 
   // console.log(JSON.stringify(documents, null, 2));
 
-const urls = [
-    "https://example.com",
-    "https://www.iana.org/domains/reserved"
-  ];
+// const urls = [
+//     "https://example.com",
+//     "https://www.iana.org/domains/reserved"
+//   ];
 
-  const loader = new WebLoader(urls);
+//   const loader = new WebLoader(urls);
+
+//   const documents = await loader.load();
+
+//   console.log("Loaded Web Documents:");
+//   console.log("Total Documents:", documents.length);
+
+//   console.log(JSON.stringify(documents, null, 2));
+const loader = new DOCXLoader("data/company-policy.docx");
 
   const documents = await loader.load();
 
-  console.log("Loaded Web Documents:");
+  console.log("Loaded DOCX Documents:");
   console.log("Total Documents:", documents.length);
 
   console.log(JSON.stringify(documents, null, 2));

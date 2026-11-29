@@ -22,6 +22,7 @@
     "cheerio": "^1.2.0",
     "csv-parse": "^7.0.3",
     "csv-parser": "^3.2.1",
+    "mammoth": "^1.13.0",
     "pdfjs-dist": "^6.5.438"
   }
 }
