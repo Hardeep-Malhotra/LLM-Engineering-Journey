@@ -1,8 +1,9 @@
-import { characterSplitter } from "./splitters/characterSplitter";
+// import { characterSplitter } from "./splitters/characterSplitter";
 
 
 
-const chunks = characterSplitter("HELLO", 5, 0);
+import { tokenSplitter } from "./splitters/tokenSplitter";
+const chunks = tokenSplitter("ABCEDFGHIJKLOMNOPQRSTUVWXYZ", 3, 2);
 
 
 console.log(chunks)
