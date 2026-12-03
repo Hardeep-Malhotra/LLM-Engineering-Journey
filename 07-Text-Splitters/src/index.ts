@@ -1,9 +1,27 @@
 // import { characterSplitter } from "./splitters/characterSplitter";
+// import { tokenSplitter } from "./splitters/tokenSplitter";
 
 
+import { recursiveCharacterSplitter } from "./splitters/recursiveCharacterSplitter.js";
 
-import { tokenSplitter } from "./splitters/tokenSplitter";
-const chunks = tokenSplitter("ABCEDFGHIJKLOMNOPQRSTUVWXYZ", 3, 2);
+const text = `Node.js is a JavaScript runtime.
 
+It uses the V8 engine.
 
-console.log(chunks)
+It is used to build backend applications.`;
+
+const chunks = recursiveCharacterSplitter(
+  text,
+  50,
+  10
+);
+
+console.log(chunks);
+
+chunks.forEach((chunk, index) => {
+  console.log({
+    chunkNumber: index + 1,
+    content: chunk,
+    length: chunk.length
+  });
+});
