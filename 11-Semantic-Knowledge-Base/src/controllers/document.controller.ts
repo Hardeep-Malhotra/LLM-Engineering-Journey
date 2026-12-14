@@ -57,3 +57,74 @@ export const getDocument = async (
     });
   }
 };
+
+export const updateDocument = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const { title, fileName, content, fileType } = req.body;
+
+    const document = await DocumentModel.findByIdAndUpdate(
+      id,
+      { title, fileName, content, fileType },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!document) {
+      res.status(404).json({
+        success: false,
+        message: "Document not found",
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Document updated successfully!",
+      data: document,
+    });
+  } catch (error) {
+    console.error("Document update failed:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update document",
+    });
+  }
+};
+
+export const deleteDocument = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { id } = req.params;
+
+    const document = await DocumentModel.findByIdAndDelete(id);
+
+    if (!document) {
+      res.status(404).json({
+        success: false,
+        message: "Document not  found",
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Document deleted successfully!",
+    });
+  } catch (error) {
+    console.log("Document deletion failed:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete document",
+    });
+  }
+};
